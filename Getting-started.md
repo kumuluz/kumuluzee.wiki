@@ -143,7 +143,7 @@ framework will automatically detect and enable it.
 ```xml
 <dependency>
     <groupId>com.kumuluz.ee</groupId>
-    <artifactId>kumuluzee-jax-rs</artifactId>
+    <artifactId>kumuluzee-jax-rs-jersey</artifactId>
     <version>${kumuluzee.version}</version>
 </dependency>
 ```

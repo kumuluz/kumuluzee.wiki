@@ -76,9 +76,9 @@ public class SimpleServlet extends HttpServlet {
 }
 ```
 
-KumuluzEE will use a `webapp` folder at the root of your `resource` folder
+KumuluzEE will use a `webapp` folder at the root of your `resources` folder
 to look for files and configuration regarding it. This is the only difference to the standard
-Java EE file structure as the `webapp` folder has to be inside the `resource` folder, not alongside
+Java EE file structure as the `webapp` folder has to be inside the `resources` folder, not alongside
 it.
 
 Create a webapp folder at the root of your resources directory and add a sample `index.html` file to

@@ -126,7 +126,7 @@ file which will copy all your dependencies together with your classes.
     </executions>
 </plugin>
 ```
-Run `maven install` and then you can start your app using the following command:
+Run `mvn install` and then you can start your app using the following command:
 
 ```bash
 $ java -cp target/classes:target/dependency/* com.kumuluz.ee.EeApplication

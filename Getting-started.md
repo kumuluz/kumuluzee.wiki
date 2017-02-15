@@ -26,7 +26,7 @@ with every dependency.
 
 ```xml
 <properties>
-    <kumuluzee.version>1.0.0</kumuluzee.version>
+    <kumuluzee.version>2.0.0</kumuluzee.version>
 </properties>
 ```
 

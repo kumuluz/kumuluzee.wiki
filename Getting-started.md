@@ -131,6 +131,7 @@ Run `mvn install` and then you can start your app using the following command:
 ```bash
 $ java -cp target/classes:target/dependency/* com.kumuluz.ee.EeApplication
 ```
+Note: In case of running Windows, use ";" instead of ":" character.
 
 Go to `http://localhost:8080/servlet` in your browser and you should see `"Simple servlet"` written.
 You can also visit `http://localhost:8080` to view the `index.html` that we've written.

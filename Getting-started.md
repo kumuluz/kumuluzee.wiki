@@ -20,23 +20,38 @@ will automatically detect which modules are included in the class path and boots
 
 All modules are versioned and released together which helps us reduce cross version conflicts and
 bugs. So it is recommended to define a property with the current version of KumuluzEE and use it
-with every dependency.
+with every dependency. KumuluzEE ships with a BOM (bill of materials) in order to avoid version mismatches.
 
 > NOTE: Use the same version for every module as not doing so might result in unexpected behavior.
 
 ```xml
 <properties>
-    <kumuluzee.version>2.0.0</kumuluzee.version>
+    <kumuluzee.version>2.1.1</kumuluzee.version>
 </properties>
 ```
 
-First include the `core` module which includes the bootstrapping logic and configurations.
+First include the BOM module which includes the definition of all modules.
+
+```xml
+<dependencyManagement>
+    <dependencies>
+        <dependency>
+            <groupId>com.kumuluz.ee</groupId>
+            <artifactId>kumuluzee-bom</artifactId>
+            <version>${kumuluz.version}</version>
+            <type>pom</type>
+            <scope>import</scope>
+        </dependency>
+    </dependencies>
+</dependencyManagement>
+```
+
+Now we can start including the KumuluzEE dependencies. First include the `core` module.
 
 ```xml
 <dependency>
     <groupId>com.kumuluz.ee</groupId>
     <artifactId>kumuluzee-core</artifactId>
-    <version>${kumuluzee.version}</version>
 </dependency>
 ```
 
@@ -50,7 +65,6 @@ provided it is supported. Now lets add Jetty.
 <dependency>
     <groupId>com.kumuluz.ee</groupId>
     <artifactId>kumuluzee-servlet-jetty</artifactId>
-    <version>${kumuluzee.version}</version>
 </dependency>
 ```
 
@@ -145,7 +159,6 @@ framework will automatically detect and enable it.
 <dependency>
     <groupId>com.kumuluz.ee</groupId>
     <artifactId>kumuluzee-jax-rs-jersey</artifactId>
-    <version>${kumuluzee.version}</version>
 </dependency>
 ```
 

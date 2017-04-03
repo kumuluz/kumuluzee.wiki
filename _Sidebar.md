@@ -1,0 +1,1 @@
+* [Configuration](https://github.com/kumuluz/kumuluzee/wiki/Configuration)

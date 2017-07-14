@@ -69,11 +69,17 @@ highest priority.
 
 Configuration properties defined as environment variables have the highest priority and can be used to override other
 configuration sources. Configuration keys have to be written in standard format for environment variables, i.e. with 
-capital case letters and tree levels separated with underscores. Example: 
+capital case letters and tree levels separated with underscores. Hyphens in key names can be omitted. Configuration framework will first look for a key without hyphens, e.g.: 
 
 ```
-ENVIRONMENTS_TEST_URLS[1]=host1.services.local
+ENVIRONMENTS_DEV_BASEURL=host1.services.local
 ```
+
+If a key in this format does not exist, it will then try to look for a key with hyphens, e.g.:
+
+```
+ENVIRONMENTS_DEV_BASE-URL=host1.services.local
+``` 
 
 ### YAML
 

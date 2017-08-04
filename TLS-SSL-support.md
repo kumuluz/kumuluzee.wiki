@@ -1,21 +1,21 @@
 # TLS/SSL support
 
-Since version 2.4.0 KumuluzEE also provides TSL/SSL support. Below you will find the description of all the main 
-features and the instructions on how to configure TLS/SSL and the description of all the configuration parameters.
+KumuluzEE provides TSL/SSL support (since version 2.4.0). Below you will find the description of all the main features, the instructions on how to configure TLS/SSL and the description of all the configuration parameters.
+
+NOTE: For microservices, particularly for rager deployments, having TLS/SSL support in microservice directly is not best-practice, as it complicates maintenance. We encourage you to offload TLS/SSL (You can have a look here: https://www.nginx.com/blog/nginx-ssl/).
 
 ## Features
 
-* force redirect to HTTPS
-* reverse proxy support
+* Force HTTPS redirect 
+* Reverse proxy support
 * HTTP/2 support
-* custom SSL protocol and ciphers support
+* Custom SSL protocol and ciphers support
 
 ## Configuration
 
-TLS/SSL is configured using the built-in configuration framework. This means that the configuration can be defined 
-using system properties, environment variables, config.yaml, etcd, ...
+TLS/SSL is configured using the KumuluzEE built-in configuration framework. This means that the configuration can be defined using system properties, environment variables, config.yaml, config server, etc.
 
-Below is an example of TLS/SSL configuration describing all possible configuration parameters using yaml format:
+Below is an example of TLS/SSL configuration describing all possible configuration parameters using YAML format:
 
 ```yaml
 kumuluzee:

@@ -1,1 +1,1 @@
-# SSL/TLS support
+# TLS/SSL support

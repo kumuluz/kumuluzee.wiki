@@ -82,3 +82,34 @@ LOG.info("Info log with parameter: {}", someVariable);
 LOG.error("Error with exception log", exception);
 LOG.error(exception); //exception only
 ```
+
+**Resource invocation logging**
+
+Additional functionality of `LogCommons` implementation is the ability to log and monitor invocations of external resources, for example databases and services. Resource monitoring allows you to log resource parameters and performance metrics. This functionality is available only through manual invocation of `LogCommons` methods.
+
+Sample code of resource invocation monitoring:
+
+```java
+LogResourceContext context = logCommons.logResourceStart(
+    LogLevel.TRACE,
+    Marker.DATABASE,
+    new LogResourceMessage().enableInvoke(invokeMessage).enableMetrics());
+
+//...Read resource by id
+
+logCommons.logResourceEnd(context);
+```
+
+In the sample above we invoke `logResourceStart` method, with parameters:
+* LogLevel, which specifies different log levels (TRACE, ERROR, DEBUG...).
+* Marker, which is an enum, implementing interface `com.kumuluz.ee.logs.markers.Marker`. You should implement Markers according to your needs.
+* New `LogResourceMessage` instance, where we set the invocation message (see below) and enable metrics monitoring.
+
+`logResourceStart` method returns `LogResourceContext` instance, which passes relavant information for logging end of resource invocation.
+
+`InvokeMessage` variable is an instsance of `com.kumuluz.ee.logs.messages.ResourceInvokeLogMessage` interface and therefore must implement a method which returns a Map (`Map<String, String>`) of parameters. For example, the sample of InvocationMessage could be used to populate the Map the in the following way:
+
+```java
+InvocationMessage invokeMessage = new InvocationMessage("Invocation of database resource").
+    addName("User").addParameter("id",id);
+```

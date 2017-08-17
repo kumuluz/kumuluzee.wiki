@@ -63,3 +63,22 @@ In addition to the dependencies in the directory `resources` the file `log4j2.xm
     </Loggers>
 </Configuration>
 ```
+
+## Features
+
+### Developer logging ###
+
+To use the developer logging functionality get a new `Logger` instance by using `LogManager`:
+
+```java
+private static final Logger LOG = LogManager.getLogger(CustomerResourceSample.class.getName());
+```
+
+Logger defines multiple overloaded methods for each logging level (error, warning, info, debug, trace), for example:
+
+```java
+LOG.trace("Trace log with String only");
+LOG.info("Info log with parameter: {}", someVariable);
+LOG.error("Error with exception log", exception);
+LOG.error(exception); //exception only
+```

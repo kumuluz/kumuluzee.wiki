@@ -114,6 +114,8 @@ In the sample above we invoke `logResourceStart` method, with parameters:
 `InvokeMessage` variable is an instsance of `com.kumuluz.ee.logs.messages.ResourceInvokeLogMessage` interface and therefore must implement a method which returns a Map (`Map<String, String>`) of parameters. For example, the sample of InvocationMessage could be used to populate the Map the in the following way:
 
 ```java
-InvocationMessage invokeMessage = new InvocationMessage("Invocation of database resource").
-    addName("User").addParameter("id",id);
+SimpleLogMessage invokeMessage = new SimpleLogMessage();
+        invokeMessage.setMessage("Invocation of database resource");
+        invokeMessage.setFields(new HashMap<>());
+        invokeMessage.getFields().put("userId", "d3ec0cc3-99be-45c1-9b94-bfbef144661d");
 ```

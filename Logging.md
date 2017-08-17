@@ -38,12 +38,12 @@ Curently kumuluzee-logs-log4j2 extension is available for logging. To start logg
 <dependency>
     <groupId>com.kumuluz.ee</groupId>
     <artifactId>kumuluzee-cdi-weld</artifactId>
-    <version>2.4.0-SNAPSHOT</version>
+    <version>${kumuluzee.version}</version>
 </dependency>
 <dependency>
     <groupId>com.kumuluz.ee.logs</groupId>
     <artifactId>kumuluzee-logs-log4j2</artifactId>
-    <version>1.3.0-SNAPSHOT</version>
+    <version>${kumuluzee-logs.version}</version>
 </dependency>
 ```
 
@@ -57,7 +57,6 @@ In addition to the dependencies in the directory `resources` the file `log4j2.xm
         </Console>
     </Appenders>
     <Loggers>
-        <!-- Default logger -->
         <Root level="info">
             <AppenderRef ref="console"/>
         </Root>

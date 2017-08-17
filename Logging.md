@@ -111,7 +111,7 @@ In the sample above we invoke `logResourceStart` method, with parameters:
 
 `logResourceStart` method returns `LogResourceContext` instance, which passes relavant information for logging end of resource invocation.
 
-`InvokeMessage` variable is an instsance of `com.kumuluz.ee.logs.messages.ResourceInvokeLogMessage` interface and therefore must implement a method which returns a Map (`Map<String, String>`) of parameters. For example, the sample of InvocationMessage could be used to populate the Map the in the following way:
+`InvokeMessage` variable is an instsance of `com.kumuluz.ee.logs.messages.ResourceInvokeLogMessage` interface and therefore must implement a method which returns a Map (`Map<String, String>`) of parameters. For example, the sample of SimpleLogMessage could be used to populate the Map the in the following way:
 
 ```java
 SimpleLogMessage invokeMessage = new SimpleLogMessage();

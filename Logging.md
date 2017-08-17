@@ -83,16 +83,20 @@ LOG.error("Error with exception log", exception);
 LOG.error(exception); //exception only
 ```
 
-### Resource invocation logging ###
+### Commons logging ###
 
-Additional functionality of `LogCommons` implementation is the ability to log and monitor invocations of external resources, for example databases and services. Resource monitoring allows you to log resource parameters and performance metrics. This functionality is available only through manual invocation of `LogCommons` methods.
+Additional logging and monitoring invocations of external resources, for example databases and services, is available. Resource monitoring allows you to log resource parameters and performance metrics. This functionality is available only through manual invocation of `LogCommons` methods. To use the commons logging functionality get a new `LogCommons` instance by using `LogManager`:
+
+```java
+private static final LogCommons LOG = LogManager.getCommonsLogger(CustomerResourceSample.class.getName());
+```
 
 Sample code of resource invocation monitoring:
 
 ```java
-LogResourceContext context = logCommons.logResourceStart(
+LogResourceContext context = LOG.logResourceStart(
     LogLevel.TRACE,
-    Marker.DATABASE,
+    CommonsMarker.RESOURCE,
     new LogResourceMessage().enableInvoke(invokeMessage).enableMetrics());
 
 //...Read resource by id

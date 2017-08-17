@@ -1,10 +1,10 @@
 # Logging
 
-KumuluzEE provides logging support with default/internal logger (since version 2.4.0) and via kumuluzee-logs extensions (curently Log4j2 extension is available). Below you will find the description of all the main features and the instructions on how to configure logging.
+KumuluzEE provides logging support with internal logger (since version 2.4.0) and via kumuluzee-logs extensions (curently Log4j2 extension is available). Below you will find the description of all the main features and the instructions on how to configure logging.
 
-## Logging with default/internal logger
+## Logging with internal logger
 
-To start logging with default/internal logger implemented by java.util.logging (JUL) no additional dependencies are needed. By default JUL uses configuration properties file from JRE located in `JRE_DIRECTORY/lib/logging.properties` and can also be changed accordingly to user needs. The configuration file can also be provided in another file by adding the system propery `-Djava.util.logging.config.file` and providing the path to the file. For example:
+To start logging with internal logger implemented by java.util.logging (JUL) no additional dependencies are needed. By default JUL uses configuration properties file from JRE located in `JRE_DIRECTORY/lib/logging.properties` and can also be changed accordingly to user needs. The configuration file can also be provided in another file by adding the system propery `-Djava.util.logging.config.file` and providing the path to the file. For example:
 ```
 # Default global logging level
 .level=ALL

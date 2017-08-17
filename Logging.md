@@ -38,6 +38,7 @@ Curently kumuluzee-logs-log4j2 extension is available for logging. To start logg
 <dependency>
     <groupId>com.kumuluz.ee</groupId>
     <artifactId>kumuluzee-cdi-weld</artifactId>
+    <version>2.4.0-SNAPSHOT</version>
 </dependency>
 <dependency>
     <groupId>com.kumuluz.ee.logs</groupId>

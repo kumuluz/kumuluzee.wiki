@@ -1,10 +1,10 @@
 # Logging
 
-KumuluzEE provides logging support with internal logger (since version 2.4.0) or via kumuluzee-logs extensions (curently Log4j2 extension is available). Below you will find the description of all the main features and the instructions on how to configure logging.
+KumuluzEE provides logging support with internal logger (since version 2.4.0) or via kumuluzee-logs extensions (currently Log4j2 extension is available). Below you will find the description of all the main features and the instructions on how to configure logging.
 
 ## Logging with internal logger
 
-To start logging with internal logger implemented by java.util.logging (JUL) no additional dependencies are needed. By default JUL uses configuration properties file from JRE located in `JRE_DIRECTORY/lib/logging.properties` and can also be changed accordingly to user needs. The configuration file can also be provided in another file by providing the path to the file in the system propery `-Djava.util.logging.config.file`. 
+To start logging with internal logger implemented by java.util.logging (JUL) no additional dependencies are needed. By default, JUL uses configuration properties file from JRE located in `JRE_DIRECTORY/lib/logging.properties` and can also be changed accordingly to user needs. The configuration file can also be provided in another file by providing the path to the file in the system propery `-Djava.util.logging.config.file`. 
 
 Configuration example (`logging.properties`):
 ```yaml
@@ -32,7 +32,7 @@ The system property can be provided when running the application:
 
 ## Logging with kumuluzee-logs extensions
 
-Curently kumuluzee-logs-log4j2 extension is available for logging. To start logging with the extension the following dependencies need to be provided:
+Currently kumuluzee-logs-log4j2 extension is available for logging. To start logging with the extension the following dependencies need to be provided:
 
 ```xml
 <dependency>
@@ -111,7 +111,7 @@ In the sample above we invoke `logResourceStart` method, with parameters:
 
 `logResourceStart` method returns `LogResourceContext` instance, which passes relavant information for logging end of resource invocation.
 
-`InvokeMessage` variable is an instsance of `com.kumuluz.ee.logs.messages.ResourceInvokeLogMessage` interface and therefore must implement a method which returns a Map (`Map<String, String>`) of parameters. For example, the SimpleLogMessage could be used to populate the Map the in the following way:
+`InvokeMessage` variable is an instance of `com.kumuluz.ee.logs.messages.ResourceInvokeLogMessage` interface and therefore must implement a method which returns a Map (`Map<String, String>`) of parameters. For example, the SimpleLogMessage could be used to populate the Map the in the following way:
 
 ```java
 SimpleLogMessage invokeMessage = new SimpleLogMessage();

@@ -125,7 +125,7 @@ invokeMessage.getFields().put("userId", "d3ec0cc3-99be-45c1-9b94-bfbef144661d");
 Additional common logging is available through `LogCommons` interface, method entry and method exit logging can be used by using `@Log` annotation used at class level or method level or by invoking the methods manually. Resource logging can be used only by manual method invocation.
 
 For using the `@Log` anotation the folowing dependency is needed:
-```java
+```xml
 <dependency>
     <groupId>com.kumuluz.ee</groupId>
     <artifactId>kumuluzee-cdi-weld</artifactId>

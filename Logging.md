@@ -115,7 +115,7 @@ In the sample above we invoke `logResourceStart` method, with parameters:
 
 ```java
 SimpleLogMessage invokeMessage = new SimpleLogMessage();
-        invokeMessage.setMessage("Invocation of database resource");
-        invokeMessage.setFields(new HashMap<>());
-        invokeMessage.getFields().put("userId", "d3ec0cc3-99be-45c1-9b94-bfbef144661d");
+invokeMessage.setMessage("Invocation of database resource");
+invokeMessage.setFields(new HashMap<>());
+invokeMessage.getFields().put("userId", "d3ec0cc3-99be-45c1-9b94-bfbef144661d");
 ```

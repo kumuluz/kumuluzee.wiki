@@ -66,7 +66,7 @@ In addition to the dependencies in the directory `resources` the file `log4j2.xm
 
 ## Features
 
-### Developer logging ###
+### Developer logging
 
 To use the developer logging functionality get a new `Logger` instance by using `LogManager`:
 
@@ -83,7 +83,7 @@ LOG.error("Error with exception log", exception);
 LOG.error(exception); //exception only
 ```
 
-### Commons logging ###
+### Commons logging
 
 Additional logging and monitoring invocations of external resources, for example databases and services, is available. Resource monitoring allows you to log resource parameters and performance metrics. This functionality is available only through manual invocation of `LogCommons` methods. To use the commons logging functionality get a new `LogCommons` instance by using `LogManager`:
 
@@ -120,7 +120,7 @@ invokeMessage.setFields(new HashMap<>());
 invokeMessage.getFields().put("userId", "d3ec0cc3-99be-45c1-9b94-bfbef144661d");
 ```
 
-### JAX-RS method entry and exit logging ###
+### JAX-RS method entry and exit logging
 
 Additional common logging is available through `LogCommons` interface, method entry and method exit logging can be used by using `@Log` annotation used at class level or method level or by invoking the methods manually. Resource logging can be used only by manual method invocation.
 
@@ -150,3 +150,10 @@ You can define additional attributes in `@Log` annotation for monitoring method 
 @Log(LogParams.METRICS)
 @Log(value = LogParams.METRICS, methodCall = false)
 ```
+
+## Conclusion
+
+In this article we briefly presented what KumuluzEE framework has to offer for development and common logging. Additional information about kumuluzee-logs and samples can be found here:
+* [kumuluzee-logs](https://github.com/kumuluz/kumuluzee-logs)
+* [KumuluzEE simple logging sample](https://github.com/kumuluz/kumuluzee-samples/tree/master/kumuluzee-logs-simple)
+* [Kumuluzee Logs sample](https://github.com/kumuluz/kumuluzee-samples/tree/master/kumuluzee-logs)

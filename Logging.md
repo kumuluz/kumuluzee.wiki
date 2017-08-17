@@ -4,7 +4,18 @@ KumuluzEE provides logging support with default/internal logger implemented with
 
 ## Logging with default/internal logger
 
-To start logging with default/internal logger no additional dependencies are needed. By default java.util.logging uses configuration properties file from JRE located in `JRE_DIRECTORY/lib/logging.properties` and can also be changed accordingly to user needs. The configuration file can also be provided in another file by adding the system propery `-Djava.util.logging.config.file` and providing the path to the file. 
+To start logging with default/internal logger no additional dependencies are needed. By default java.util.logging uses configuration properties file from JRE located in `JRE_DIRECTORY/lib/logging.properties` and can also be changed accordingly to user needs. The configuration file can also be provided in another file by adding the system propery `-Djava.util.logging.config.file` and providing the path to the file. For example:
+```
+# Default global logging level
+.level=ALL
+
+# ConsoleHandler definition
+handlers=java.util.logging.ConsoleHandler
+
+# ConsoleHandler configuration settings
+java.util.logging.ConsoleHandler.level=ALL
+java.util.logging.ConsoleHandler.formatter=java.util.logging.SimpleFormatter
+```
 
 The system property can be provided when running the application:
 
@@ -16,3 +27,37 @@ The system property can be provided when running the application:
     ```batch
     java -Djava.util.logging.config.file=<path>\kumuluzee-samples\kumuluzee-logs-simple\src\main\resources\logging.properties -cp target/classes;target/dependency/* com.kumuluz.ee.EeApplication
     ```
+
+## Logging with kumuluzee-logs extensions
+
+Curently kumuluzee-logs-log4j2 extension is available for logging. To start logging with the extension the following dependencies need to be provided:
+
+```xml
+<dependency>
+    <groupId>com.kumuluz.ee</groupId>
+    <artifactId>kumuluzee-cdi-weld</artifactId>
+</dependency>
+<dependency>
+    <groupId>com.kumuluz.ee.logs</groupId>
+    <artifactId>kumuluzee-logs-log4j2</artifactId>
+    <version>1.3.0-SNAPSHOT</version>
+</dependency>
+```
+
+In addition to the dependencies in the directory `resources` the file `log4j2.xml` needs to be created and configured. For example:
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration name="customers">
+    <Appenders>
+        <Console name="console" target="SYSTEM_OUT">
+            <PatternLayout pattern="%d %p %marker %m %X %ex %n"/>
+        </Console>
+    </Appenders>
+    <Loggers>
+        <!-- Default logger -->
+        <Root level="info">
+            <AppenderRef ref="console"/>
+        </Root>
+    </Loggers>
+</Configuration>
+```

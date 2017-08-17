@@ -1,6 +1,6 @@
 # Logging
 
-KumuluzEE provides logging support with default/internal logger implemented with java.util.logging (since version 2.4.0) and via kumuluzee-logs extensions (curently Log4j2 extension is available). Below you will find the description of all the main features and the instructions on how to configure logging.
+KumuluzEE provides logging support with default/internal logger (since version 2.4.0) and via kumuluzee-logs extensions (curently Log4j2 extension is available). Below you will find the description of all the main features and the instructions on how to configure logging.
 
 ## Logging with default/internal logger
 

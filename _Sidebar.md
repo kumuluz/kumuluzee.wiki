@@ -4,3 +4,7 @@
   * [Configuration](https://github.com/kumuluz/kumuluzee/wiki/Configuration)
   * [TLS/SSL support](https://github.com/kumuluz/kumuluzee/wiki/TLS-SSL-support)
   * [Uber JAR support](https://github.com/kumuluz/kumuluzee/wiki/Uber-JAR-support)
+  * [Logging](https://github.com/kumuluz/kumuluzee/wiki/Logging)
+
+
+

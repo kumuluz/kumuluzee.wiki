@@ -32,14 +32,9 @@ The system property can be provided when running the application:
 
 ## Logging with kumuluzee-logs extensions
 
-Curently kumuluzee-logs-log4j2 extension is available for logging. To start logging with the extension the following dependencies need to be provided:
+Curently kumuluzee-logs-log4j2 extension is available for logging. To start logging with the extension the following dependenciy needs to be provided:
 
 ```xml
-<dependency>
-    <groupId>com.kumuluz.ee</groupId>
-    <artifactId>kumuluzee-cdi-weld</artifactId>
-    <version>${kumuluzee.version}</version>
-</dependency>
 <dependency>
     <groupId>com.kumuluz.ee.logs</groupId>
     <artifactId>kumuluzee-logs-log4j2</artifactId>
@@ -118,4 +113,35 @@ SimpleLogMessage invokeMessage = new SimpleLogMessage();
 invokeMessage.setMessage("Invocation of database resource");
 invokeMessage.setFields(new HashMap<>());
 invokeMessage.getFields().put("userId", "d3ec0cc3-99be-45c1-9b94-bfbef144661d");
+```
+
+### JAX-RS method entry and exit logging ###
+
+Additional common logging is available through `LogCommons` interface, method entry and method exit logging can be used by using `@Log` annotation used at class level or method level or by invoking the methods manually. Resource logging can be used only by manual method invocation.
+
+For using the `@Log` anotation the folowing dependency is needed:
+```java
+<dependency>
+    <groupId>com.kumuluz.ee</groupId>
+    <artifactId>kumuluzee-cdi-weld</artifactId>
+    <version>${kumuluzee.version}</version>
+</dependency>
+```
+
+Example for using `@Log` at Class level:
+
+```java 
+@Path("customers")
+@Log
+public class CustomerResource {
+    //Implementation
+}
+```
+
+You can define additional attributes in `@Log` annotation for monitoring method execution duration and disabling method invocation details. Observe three different possibilities for configuring method entry and exit logging:
+
+```java
+@Log
+@Log(LogParams.METRICS)
+@Log(value = LogParams.METRICS, methodCall = false)
 ```

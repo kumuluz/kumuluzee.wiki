@@ -47,7 +47,7 @@ Curently kumuluzee-logs-log4j2 extension is available for logging. To start logg
 </dependency>
 ```
 
-In addition to the dependencies in the directory `resources` the file `log4j2.xml` needs to be created and configured. For example:
+In addition to the dependencies, in the directory `resources` the file `log4j2.xml` needs to be created and configured. For example:
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <Configuration name="customers">

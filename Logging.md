@@ -4,7 +4,7 @@ KumuluzEE provides logging support with default/internal logger implemented with
 
 ## Logging with default/internal logger
 
-To start logging with default/internal logger no additional dependencies are needed. By default java.util.logging uses configuration properties file from JRE located in JRE_DIRECTORY/lib/logging.properties and can also be changed accordingly to user needs. The configuration file can also be provided in another file by adding the system propery `-Djava.util.logging.config.file` and providing the path to the file. The system property can be provided when running the application:
+To start logging with default/internal logger no additional dependencies are needed. By default java.util.logging uses configuration properties file from JRE located in `JRE_DIRECTORY/lib/logging.properties` and can also be changed accordingly to user needs. The configuration file can also be provided in another file by adding the system propery `-Djava.util.logging.config.file` and providing the path to the file. The system property can be provided when running the application:
 
     ```bash
     $ java -Djava.util.logging.config.file=<path>/kumuluzee-samples/kumuluzee-logs-simple/src/main/resources/logging.properties -cp target/classes:target/dependency/* com.kumuluz.ee.EeApplication

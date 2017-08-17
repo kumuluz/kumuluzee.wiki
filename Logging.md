@@ -32,7 +32,7 @@ The system property can be provided when running the application:
 
 ## Logging with kumuluzee-logs extensions
 
-Curently kumuluzee-logs-log4j2 extension is available for logging. To start logging with the extension the following dependenciy needs to be provided:
+Curently kumuluzee-logs-log4j2 extension is available for logging. To start logging with the extension the following dependencies need to be provided:
 
 ```xml
 <dependency>

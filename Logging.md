@@ -154,6 +154,6 @@ You can define additional attributes in `@Log` annotation for monitoring method 
 ## Conclusion
 
 In this article we briefly presented what KumuluzEE framework has to offer for development and common logging. Additional information about kumuluzee-logs and samples can be found here:
-* [kumuluzee-logs](https://github.com/kumuluz/kumuluzee-logs)
+* [KumuluzEE Logs](https://github.com/kumuluz/kumuluzee-logs)
 * [KumuluzEE simple logging sample](https://github.com/kumuluz/kumuluzee-samples/tree/master/kumuluzee-logs-simple)
 * [Kumuluzee Logs sample](https://github.com/kumuluz/kumuluzee-samples/tree/master/kumuluzee-logs)

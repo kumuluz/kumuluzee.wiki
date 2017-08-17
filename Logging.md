@@ -83,7 +83,7 @@ LOG.error("Error with exception log", exception);
 LOG.error(exception); //exception only
 ```
 
-**Resource invocation logging**
+### Resource invocation logging ###
 
 Additional functionality of `LogCommons` implementation is the ability to log and monitor invocations of external resources, for example databases and services. Resource monitoring allows you to log resource parameters and performance metrics. This functionality is available only through manual invocation of `LogCommons` methods.
 

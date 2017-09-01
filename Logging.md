@@ -64,6 +64,36 @@ In addition to the dependencies, in the directory `resources` the file `log4j2.x
 </Configuration>
 ```
 
+## Logging with kumuluzee-logs-jul extension
+
+Currently kumuluzee-logs-jul extension is available for logging. To start logging with the extension the following dependencies need to be provided:
+
+```xml
+<dependency>
+    <groupId>com.kumuluz.ee</groupId>
+    <artifactId>kumuluzee-cdi-weld</artifactId>
+    <version>${kumuluzee.version}</version>
+</dependency>
+<dependency>
+    <groupId>com.kumuluz.ee.logs</groupId>
+    <artifactId>kumuluzee-logs-jul</artifactId>
+    <version>${kumuluzee-logs.version}</version>
+</dependency>
+```
+The configuration for JUL library will be loaded from the JRE logging.properties file. You can however provide your own logging.properties configuration file and enabling it by providing `-Djava.util.logging.config.file` system property. Sample configuration, which should be in a file named `logging.properties` and located in `src/main/resources`:
+
+```
+# Default global logging level
+.level=FINER
+
+# ConsoleHandler definition
+handlers=java.util.logging.ConsoleHandler
+
+# ConsoleHandler configuration settings
+java.util.logging.ConsoleHandler.level=FINER
+java.util.logging.ConsoleHandler.formatter=java.util.logging.SimpleFormatter
+```
+
 ## Features
 
 ### Developer logging

@@ -1,10 +1,10 @@
 # Logging
 
-KumuluzEE provides logging support with internal logger (since version 2.4.0) or via kumuluzee-logs extensions (currently Log4j2 extension is available). Below you will find the description of all the main features and the instructions on how to configure logging.
+KumuluzEE provides logging support with internal logger (since version 2.4.0) or via kumuluzee-logs extensions (currently Log4j2 and java.util.logging extension are available). Below you will find the description of all the main features and the instructions on how to configure logging.
 
 ## Logging with internal logger
 
-To start logging with internal logger implemented by java.util.logging (JUL) no additional dependencies are needed. By default, JUL uses configuration properties file from JRE located in `JRE_DIRECTORY/lib/logging.properties` and can also be changed accordingly to user needs. The configuration file can also be provided in another file by providing the path to the file in the system propery `-Djava.util.logging.config.file`. 
+To start logging with internal logger implemented by java.util.logging (JUL) no additional dependencies are needed. By default, JUL uses a preconfigured configuration, but can also be changed accordingly to user needs. The configuration file can be provided in by providing the path to the file in the system propery `-Djava.util.logging.config.file`. 
 
 Configuration example (`logging.properties`):
 ```yaml
@@ -30,7 +30,7 @@ The system property can be provided when running the application:
     java -Djava.util.logging.config.file=<path>\kumuluzee-samples\kumuluzee-logs-simple\src\main\resources\logging.properties -cp target/classes;target/dependency/* com.kumuluz.ee.EeApplication
     ```
 
-## Logging with kumuluzee-logs extensions
+## Logging with kumuluzee-logs-log4j2 extension
 
 Currently kumuluzee-logs-log4j2 extension is available for logging. To start logging with the extension the following dependencies need to be provided:
 

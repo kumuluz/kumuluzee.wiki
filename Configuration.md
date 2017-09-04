@@ -7,7 +7,7 @@ and steps needed to enrich KumuluzEE applications with provided configuration ma
 ## Configuration management for microservices 
 
 Effective configuration management is important especially when designing microservices for cloud-native architectures. 
-Ideally, developer is provided with options to inject configuration properties directly into application code, 
+Ideally, developer is provided with options to inject configuration properties directly into the application code, 
 with values dynamically loaded from a pool of provided configuration sources, such as environment variables, 
 property files, internal storage, etc. Main advantages of this design pattern are:
 
@@ -22,44 +22,46 @@ KumuluzEE microservices framework provides basic support for injecting configura
 It includes annotations for injecting configuration properties, which are dynamically loaded from basic configuration 
 sources. Environment variables, YAML configuration files and java properties files are supported. Extensions for other 
 external dedicated configuration sources such as etcd and Consul use the same interfaces and can be included as a 
-KumuluzEE Config extension. 
+[KumuluzEE Config](https://github.com/kumuluz/kumuluzee-config) extension. 
 
 Annotations, interfaces and implementation for basic configuration sources are part of *cdi* KumuluzEE module.
 
 ## Getting started
 
 Basic concepts for managing configuration with KumuluzEE are configuration parameter keys, configuration sources, 
-properties bean and annotations. When developing microservices with KumuluzEE we first have to structure our 
-configuration properties keys, define configuration sources with configuration values, create a properties bean and 
-extend it with appropriate configuration annotations. Each step is explained in more detail in following sections.
+*ConfigurationUtil* class and properly annotated properties bean. When developing microservices with KumuluzEE we 
+first have to structure our configuration properties keys and define configuration sources with configuration values, 
+then we can access defined configuration with *ConfigurationUtil* class or create a properties bean and 
+extend it with appropriate configuration annotations. All those steps are explained in more detail in the following 
+sections.
 
 ## Configuration parameter keys
 
 Configuration parameters are stored in the key-value format (e.g. port=8080). For better transparency, configuration 
-keys are organised into tree structure. Example configuration structure:
+keys are organised into a tree structure. Example configuration structure:
 
 ```
-- environments
-    - dev
-        - name
-        - base-url
-    - test:
-        - name
-        - urls
-        - port
-        - maintenance
-        ...
-    - prod 
-        ...
+- kumuluzee
+  - name
+  - env
+    - name
+  - version
+  - server
+    - base-url
+    - http
+      - port
 ``` 
 
 Configuration parameter key names reflect the tree structure of the configuration. In key names, individual layers of 
-the tree structure are separated with dots. Example key from the configuration above is *environments.dev.name*. 
-Key names are written in spinal-case format, e.g. *environments.dev.base-url*.
+the tree structure are separated with dots. Example key from the configuration above is *kumuluzee.env.name*. 
+Key names are written in spinal-case format, e.g. *kumuluzee.server.base-url*.
+
+Configuration values can be stored in form of arrays. A configuration parameter key that represents an array ends 
+with an array item index enclosed in square bracket, e.g. *kumuluzee.array[1].key*.
 
 ## Configuration sources
 
-Configuration properties can be stored in different configuration sources. Value can be a string, an object or an 
+Configuration properties can be stored in different configuration sources. Value can be a primitive, an object or an 
 array. Configuration is loaded from all available sources according to their priorities; if a key is not defined in a 
 source with the highest priority, it is looked-up in the source with lower priority (and so on). All supported source 
 formats are described further in this section. Sources are listed in order of priority, where the first source has the 
@@ -69,60 +71,82 @@ highest priority.
 
 Configuration properties defined as environment variables have the highest priority and can be used to override other
 configuration sources. Configuration keys have to be written in standard format for environment variables, i.e. with 
-capital case letters and tree levels separated with underscores. Hyphens in key names can be omitted. Configuration framework will first look for a key without hyphens, e.g.: 
+capital case letters and tree levels separated with underscores. Hyphens in key names can be omitted. Configuration 
+framework will first look for a key without hyphens, e.g.: 
 
 ```
-ENVIRONMENTS_DEV_BASEURL=host1.services.local
+KUMULUZEE_SERVER_BASEURL=host1.services.local
 ```
 
 If a key in this format does not exist, it will then try to look for a key with hyphens, e.g.:
 
 ```
-ENVIRONMENTS_DEV_BASE-URL=host1.services.local
+KUMULUZEE_SERVER_BASE-URL=host1.services.local
 ``` 
 
 ### YAML
 
-Configuration in YAML format is loaded from file *config.yml* or *config.yaml* stored in resources folder. File 
-structure mirrors the tree structure of configuration keys. Example file: 
+Configuration in YAML format is loaded from file *config.yml* or *config.yaml* (file name can be overwritten with a 
+system property *com.kumuluz.ee.configuration.file*) stored in resources folder. File structure mirrors the tree 
+structure of configuration keys. Example file: 
 
 ```yaml
-environments:
-    dev:
-        name: Development environment
-        base-url: localhost
-    test:
-        name: Test environment
-        urls:
-            - host1.services.local
-            - host2.services.local
-        port: 8080
-        maintenance: false
+kumuluzee:
+  name: customer-service
+  env:
+    name: dev
+  version: 1.0.0
+  server:
+    base-url: http://localhost:8081
+    http:
+      port: 8081
 ``` 
 
 ### Java properties
 
-If YAML file is not present, configuration is loaded from *config.properties* file stored in resources folder. Example 
-file:
+If a YAML file is not present, configuration is loaded from *config.properties* file (file name can be overwritten 
+with a system property *com.kumuluz.ee.configuration.file*) stored in resources folder. Example file:
 
 ```
-environments.dev.name=Development environment
-environments.dev.base-url=localhost
-environments.test.name=Test environment
-environments.test.urls[0]=host1.services.local
-environments.test.urls[1]=host2.services.local
-environments.test.port=8080
-environments.test.maintenance=false
+kumuluzee.name=customer-service
+kumuluzee.env.name=dev
+kumuluzee.version=1.0.0
+kumuluzee.server.base-url=http://localhost:8081
+kumuluzee.server.http.port=8081
 ```
 
 Configuration properties defined in Java properties file have the lowest priority.
 
-## Properties bean
+## Accessing configuration
 
-After we defined our configuration properties, we have to define a CDI bean that will hold our configuration 
-properties during application lifecycle. Configuration can be injected into any application scoped bean. A pattern 
-with one dedicated properties bean for storing and accessing configuration is encouraged. Configuration properties 
-can be stored in fields of types String, Boolean, Integer, Float and Double. All fields shall have publicly available 
+There are two ways of accessing configuration: manually, using methods from *ConfigurationUtil* class, or by using a 
+properties bean that automatically loads configuration. Both methods are described in this section.
+
+### *ConfigurationUtil* class
+
+*ConfigurationUtil* class can be used for retrieving values of configuration parameters from the configuration 
+framework. It is implemented as a singleton that is retrieved with the `getInstance()` method. Configuration values can 
+be retrieved with the following methods, depending on their type:
+
+- Optional<String> get(String key)
+- Optional<Boolean> getBoolean(String key)
+- Optional<Integer> getInteger(String key)
+- Optional<Long> getLong(String key)
+- Optional<Double> getDouble(String key)
+- Optional<Float> getFloat(String key)
+
+Example call: 
+
+```java
+Integer port = ConfigurationUtil.getInstance().getInteger("kumuluzee.server.http.port");
+```
+
+### Properties bean
+
+A CDI bean can be used for retrieving and storing configuration values during application lifecycle. Configuration 
+can be injected into any application scoped bean. A pattern with one dedicated properties bean for storing and accessing 
+configuration is encouraged. Configuration properties can be stored in fields of primitive types (String, Boolean, 
+Integer, Long, Float and Double), or in a custom nested classes. All fields shall have publicly available 
 getter and setter methods. 
 
 An example properties bean that can be used to access configuration properties:      
@@ -131,15 +155,15 @@ An example properties bean that can be used to access configuration properties:
 @ApplicationScoped
 public class ConfigPropertiesExample {
     
-    private String baseUri;
-    private String port;
-    private Boolean maintenance;
+    private String name;
+    private String env;
+    private Server server;
     
     // getter and setter methods
 }
 ```
 
-## Annotations 
+#### Annotations 
 
 To enable automatic configuration injection, we have to annotate our properties bean with `@ConfigBundle` annotation. 
 
@@ -147,9 +171,9 @@ Annotation `@ConfigBundle` takes one parameter that represents the first part of
 the same for all keys defined in the bean. If value is not provided, it is set to bean name in spinal-case format (e.g. 
 *config-properties-example*).
 
-Second part of the key is taken from the field name. Field *port* in example bellow maps to key *environments.test.port*. 
+Second part of the key is taken from the field name. Field *name* in example bellow maps to key *kumuluzee.name*. 
 This behavior can be overwritten with annotation `@ConfigValue` by specifying second part of the key with parameter 
-*value*, which overrides field name used to form a configuration key (e.g. *environments.test.urls[1]*). 
+*value*, which overrides field name used to form a configuration key (e.g. *kumuluzee.env.name*). 
 
 At bean initialisation, all fields with publicly available setters will be initialised from configuration sources 
 according to specified key names.   
@@ -158,16 +182,26 @@ An example properties bean that with configuration annotations:
        
 ```java
 @ApplicationScoped
-@ConfigBundle("environments.test")
+@ConfigBundle("kumuluzee")
 public class ConfigPropertiesExample {
     
-    @ConfigValue("urls[1]")
-    private String baseUri;
-    private String port;
-    private Boolean maintenance;
+    private String name;
+    @ConfigValue("env.name")
+    private String env;
+    private Server server;
     
     // getter and setter methods
 }
+
+public class Server {
+    
+    private String baseUrl;
+    @ConfigValue("http.port")
+    private Integer port;
+    
+    // getter and setter methods
+}
+
 ```
 
 This bean can then be injected and used anywhere in application to access injected configuration properties. Example: 
@@ -176,11 +210,14 @@ This bean can then be injected and used anywhere in application to access inject
 @Inject
 private ConfigPropertiesExample configProperties;
 
-String url = configProperties.getBaseUrl();
+String url = configProperties.getServer().getBaseUrl();
 ```
 
 ## Conclusion
 
 In this article we presented an importance of configuration management and showed basic steps for implementing 
 efficient configuration management with KumuluzEE framework. Additional configuration sources such as etcd and Consul
-with corresponding documentation and tutorials can be found in extension KumuluzEE Config.  
+with corresponding documentation and tutorials can be found in extension [KumuluzEE Config](https://github.com/kumuluz/kumuluzee-config).
+There are also a few samples, [basic configuraiton sample](https://github.com/kumuluz/kumuluzee-samples/tree/master/kumuluzee-config)
+and samples for [etcd](https://github.com/kumuluz/kumuluzee-samples/tree/master/kumuluzee-config-etcd) and
+[Consul](https://github.com/kumuluz/kumuluzee-samples/tree/master/kumuluzee-config-consul) extensions.

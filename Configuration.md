@@ -12,7 +12,7 @@ with values dynamically loaded from a pool of provided configuration sources, su
 property files, internal storage, etc. Main advantages of this design pattern are:
 
 - separation of configuration properties and application code, 
-- support for plugable configuration sources with unified interface,
+- support for pluggable configuration sources with unified interface,
 - monitoring changes in configuration sources and dynamic reconfiguration without the need for redeploying 
 applications.
 

@@ -1,6 +1,6 @@
 ## Uber JAR support - Pack and run microservice as uber JAR
 
-KumuluzEE (since version 2.4) provides support for packing and running microservices as uber JARs. It also includes a Maven plugin that correctly packages the microservice. 
+KumuluzEE (since version 2.4.0) provides support for packing and running microservices as uber JARs. It also includes a Maven plugin that correctly packages the microservice. 
 
 To package a KumuluzEE microservice into an uber JAR, you need to add the following plugin declaration into your 
 REST module pom.xml:
@@ -8,8 +8,8 @@ REST module pom.xml:
 ```xml
 <plugin>
     <groupId>com.kumuluz.ee</groupId>
-    <artifactId>kumuluzee-loader-maven-plugin</artifactId>
-    <version>2.4.0-SNAPSHOT</version>
+    <artifactId>kumuluzee-maven-plugin</artifactId>
+    <version>${kumuluz.version}</version>
     <executions>
         <execution>
             <id>repackage</id>

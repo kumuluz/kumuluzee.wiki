@@ -58,11 +58,12 @@ If execution is not provided in kumuluzee-maven-plugin:
     <artifactId>kumuluzee-maven-plugin</artifactId>
     <version>${kumuluz.version}</version>
 </plugin>
-```, than you have to explicitly run
+```
+than you have to explicitly run
 ```
 mvn kumuluzee:repackage
 ```
-after `mvn package` to trigger the plugin.
+with desired goal after `mvn package` to trigger the plugin.
 
 ### Run
 Start the application using the following command:

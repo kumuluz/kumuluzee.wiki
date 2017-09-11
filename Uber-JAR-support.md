@@ -50,12 +50,19 @@ REST module pom.xml:
 
     Run the application in an exploded class and dependency runtime.
 
-If execution is not provided in kumuluzee-maven-plugin, than you have to explicitly run
+### Manual execution of plugin
+If execution is not provided in kumuluzee-maven-plugin:
+```xml
+<plugin>
+    <groupId>com.kumuluz.ee</groupId>
+    <artifactId>kumuluzee-maven-plugin</artifactId>
+    <version>${kumuluz.version}</version>
+</plugin>
+```, than you have to explicitly run
 ```
 mvn kumuluzee:repackage
 ```
 after `mvn package` to trigger the plugin.
-
 
 ### Run
 Start the application using the following command:

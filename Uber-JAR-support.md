@@ -59,7 +59,7 @@ If execution is not provided in kumuluzee-maven-plugin:
     <version>${kumuluz.version}</version>
 </plugin>
 ```
-than you have to explicitly run
+then you have to explicitly run
 ```
 mvn kumuluzee:repackage
 ```

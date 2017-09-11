@@ -50,6 +50,12 @@ REST module pom.xml:
 
     Run the application in an exploded class and dependency runtime.
 
+If execution is not provided in kumuluzee-maven-plugin, than you have to explicitly run
+```
+mvn kumuluzee:repackage
+```
+after `mvn package` to trigger the plugin.
+
 
 ### Run
 Start the application using the following command:
@@ -62,7 +68,7 @@ java -jar my-app-1.0.0-SNAPSHOT.jar
 ```
 or by using the `run` goal of the KumuluzEE maven plugin.
 
-### Package as exploded by plugin:
+## Package as exploded by plugin
 
 To package a KumuluzEE microservice as exploded, you can use the following configuration of the plugin in
 REST module pom.xml:
@@ -83,7 +89,7 @@ REST module pom.xml:
 </plugin>
 ```
 
-#### Run
+### Run
 Start the application packaged as exploded using the following command:
 ```cmd
 java -cp target/classes:target/dependency/* com.kumuluz.ee.EeApplication

@@ -12,20 +12,16 @@ REST module pom.xml:
     <version>${kumuluz.version}</version>
     <executions>
         <execution>
-            <id>repackage</id>
+            <id>package</id>
             <goals>
                 <goal>repackage</goal>
             </goals>
-            <configuration>
-                <finalName/>
-                <outputDirectory/>
-            </configuration>
         </execution>
     </executions>
 </plugin>
 ```
 
-### Goals
+### Goals supported by plugin
 
 * __kumuluzee:copy-dependencies__
     
@@ -65,3 +61,30 @@ Example:
 java -jar my-app-1.0.0-SNAPSHOT.jar
 ```
 or by using the `run` goal of the KumuluzEE maven plugin.
+
+### Package as exploded by plugin:
+
+To package a KumuluzEE microservice as exploded, you can use the following configuration of the plugin in
+REST module pom.xml:
+
+```xml
+<plugin>
+    <groupId>com.kumuluz.ee</groupId>
+    <artifactId>kumuluzee-maven-plugin</artifactId>
+    <version>${kumuluz.version}</version>
+    <executions>
+        <execution>
+            <id>package</id>
+            <goals>
+                <goal>copy-dependencies</goal>
+            </goals>
+        </execution>
+    </executions>
+</plugin>
+```
+
+#### Run
+Start the application using the following command:
+```cmd
+java -cp target/classes:target/dependency/* com.kumuluz.ee.EeApplication
+```

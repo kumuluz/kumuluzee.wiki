@@ -84,7 +84,7 @@ REST module pom.xml:
 ```
 
 #### Run
-Start the application using the following command:
+Start the application packaged as exploded using the following command:
 ```cmd
 java -cp target/classes:target/dependency/* com.kumuluz.ee.EeApplication
 ```

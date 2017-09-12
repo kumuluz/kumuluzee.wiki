@@ -3,9 +3,8 @@
 * Features
   * [Configuration](https://github.com/kumuluz/kumuluzee/wiki/Configuration)
   * EeConfig
-  * EeRuntime
+  * [EeRuntime](https://github.com/kumuluz/kumuluzee/wiki/EeRuntime)
   * [TLS/SSL support](https://github.com/kumuluz/kumuluzee/wiki/TLS-SSL-support)
   * [Uber JAR support](https://github.com/kumuluz/kumuluzee/wiki/Uber-JAR-support)
-
 
 

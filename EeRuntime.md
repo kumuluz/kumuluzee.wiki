@@ -1,6 +1,6 @@
 ## EeRuntime
 
-Use the `EeRuntime` object to get information about the current microservice runtime such as present EE components, KumuluzEE version and assigned instance id. The current object can be retrieved its following static method:
+Use the `EeRuntime` object to get information about the current microservice runtime such as present EE components, KumuluzEE version and assigned instance id. The current object can be retrieved using its following static method:
 
 ```java
 EeRuntime eeRuntime = EeRuntime.getInstance();

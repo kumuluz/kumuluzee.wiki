@@ -169,7 +169,7 @@ To enable automatic configuration injection, we have to annotate our properties 
 
 Annotation `@ConfigBundle` takes one parameter that represents the first part of the key, typically a prefix that is 
 the same for all keys defined in the bean. If value is not provided, it is set to bean name in spinal-case format (e.g. 
-*config-properties-example*).
+*config-properties-example*). To access configuration values at root level, set the value to ".".
 
 Second part of the key is taken from the field name. Field *name* in example bellow maps to key *kumuluzee.name*. 
 This behavior can be overwritten with annotation `@ConfigValue` by specifying second part of the key with parameter 

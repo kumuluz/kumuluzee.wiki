@@ -62,17 +62,15 @@ with an array item index enclosed in square bracket, e.g. *kumuluzee.array[1].ke
 ## Configuration sources
 
 Configuration properties can be stored in different configuration sources. Value can be a primitive, an object or an 
-array. Configuration is loaded from all available sources according to their priorities; if a key is not defined in a 
-source with the highest priority, it is looked-up in the source with lower priority (and so on). All supported source 
-formats are described further in this section. Sources are listed in order of priority, where the first source has the 
-highest priority. 
+array. Configuration is loaded from all available sources according to the priorities that are set with an ordinal number. If a key is not defined in a source with the highest priority, it is looked-up in the source with lower priority (and so on). All supported source formats are described further in this section. Sources are listed in order of priority, where the first source has the highest priority. 
+
+### System properties 
+
+Configuration properties defined as system properties have the highest priority with an ordinal number 400. Configuration keys have to be written in standard format, e.g. *kumuluzee.server.base-url*.
 
 ### Environment variables
 
-Configuration properties defined as environment variables have the highest priority and can be used to override other
-configuration sources. Configuration keys have to be written in standard format for environment variables, i.e. with 
-capital case letters and tree levels separated with underscores. Hyphens in key names can be omitted. Configuration 
-framework will first look for a key without hyphens, e.g.: 
+Configuration properties defined as environment variables have the second highest priority with an ordinal number 300. Configuration keys have to be written in standard format for environment variables, i.e. with capital case letters and tree levels separated with underscores. Hyphens in key names can be omitted. Configuration framework will first look for a key without hyphens, e.g.: 
 
 ```
 KUMULUZEE_SERVER_BASEURL=host1.services.local
@@ -84,7 +82,17 @@ If a key in this format does not exist, it will then try to look for a key with 
 KUMULUZEE_SERVER_BASE-URL=host1.services.local
 ``` 
 
-### YAML
+### Configuration files 
+
+Framework supports configuration files in YAML and Java properties formats. Configuration files have an ordinal number 100. Framework loads one configuration file that is present in the classpath, trying to load them in the following order:
+- config.yml
+- config.yaml
+- config.properties
+- META-INF/microprofile-config.properties
+
+File name can be overwritten with a system property *com.kumuluz.ee.configuration.file*.
+
+#### YAML
 
 Configuration in YAML format is loaded from file *config.yml* or *config.yaml* (file name can be overwritten with a 
 system property *com.kumuluz.ee.configuration.file*) stored in resources folder. File structure mirrors the tree 
@@ -102,7 +110,7 @@ kumuluzee:
       port: 8081
 ``` 
 
-### Java properties
+#### Java properties
 
 If a YAML file is not present, configuration is loaded from *config.properties* file (file name can be overwritten 
 with a system property *com.kumuluz.ee.configuration.file*) stored in resources folder. Example file:

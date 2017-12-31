@@ -17,6 +17,8 @@ kumuluzee:
   env:
     prod: true
     name: production
+  dev:
+    webapp-dir: webresources
   server:
     base-url: https://localhost
     context-path: /

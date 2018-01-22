@@ -102,3 +102,7 @@ Start the application packaged as exploded using the following command:
 ```cmd
 java -cp target/classes:target/dependency/* com.kumuluz.ee.EeApplication
 ```
+in Windows environment use the command:
+```batch
+java -cp target/classes;target/dependency/* com.kumuluz.ee.EeApplication
+```

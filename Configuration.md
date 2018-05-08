@@ -70,16 +70,20 @@ Configuration properties defined as system properties have the highest priority 
 
 ### Environment variables
 
-Configuration properties defined as environment variables have the second highest priority with an ordinal number 300. Configuration keys have to be written in standard format for environment variables, i.e. with capital case letters and tree levels separated with underscores. Hyphens in key names can be omitted. Configuration framework will first look for a key without hyphens, e.g.: 
+Configuration properties defined as environment variables have the second highest priority with an ordinal number 300. Configuration keys have to be written in standard format for environment variables, i.e. with capital case letters and tree levels separated with underscores. Hyphens and square brackets in key names can be omitted. Configuration framework will first look for a key without hyphens, e.g.: 
 
 ```
 KUMULUZEE_SERVER_BASEURL=host1.services.local
+
+RESTCONFIG_STRINGPROPERTY0=Monday
 ```
 
-If a key in this format does not exist, it will then try to look for a key with hyphens, e.g.:
+If a key in this format does not exist, it will then try to look for a key with hyphens and square brackets, e.g.:
 
 ```
 KUMULUZEE_SERVER_BASE-URL=host1.services.local
+
+REST-CONFIG_STRING-PROPERTY[0]=Monday
 ``` 
 
 ### Configuration files 

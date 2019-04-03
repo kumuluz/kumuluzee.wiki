@@ -21,6 +21,7 @@ kumuluzee:
     webapp-dir: webresources
   server:
     base-url: https://localhost
+    show-server-info: true
     context-path: /
     dir-browsing: false
     force-https: false

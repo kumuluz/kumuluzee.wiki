@@ -225,6 +225,31 @@ private ConfigPropertiesExample configProperties;
 String url = configProperties.getServer().getBaseUrl();
 ```
 
+### Accessing encoded configuration values 
+
+KumuluzEE version >=3.3.0 has a built in feature called Configuration Decoder that can optionally be implemented to 
+intercept and apply transformation to a value that is being read from the configuration. To use the feature simply implement the `ConfigurationDecoder` interface and register it using a service file. For example:
+
+```java
+public class CustomConfigurationDecoder implements ConfigurationDecoder {
+
+   @Override
+   public boolean shouldDecode(String key) {
+       return "rest-config.encoded-property".equals(key);
+   }
+
+   @Override
+   public String decode(String key, String value) {
+       return new String(DatatypeConverter.parseBase64Binary(value));
+   }
+}
+```
+
+Remember to register the implementation in a service file named `com.kumuluz.ee.configuration.ConfigurationDecoder`.
+
+An example microservice utilizing the Configuration Decoder can be found 
+[here](https://github.com/kumuluz/kumuluzee-samples/tree/master/kumuluzee-config).
+
 ## Conclusion
 
 In this article we presented an importance of configuration management and showed basic steps for implementing 

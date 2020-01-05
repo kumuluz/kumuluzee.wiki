@@ -255,6 +255,6 @@ An example microservice utilizing the Configuration Decoder can be found
 In this article we presented an importance of configuration management and showed basic steps for implementing 
 efficient configuration management with KumuluzEE framework. Additional configuration sources such as etcd and Consul
 with corresponding documentation and tutorials can be found in extension [KumuluzEE Config](https://github.com/kumuluz/kumuluzee-config).
-There are also a few samples, [basic configuraiton sample](https://github.com/kumuluz/kumuluzee-samples/tree/master/kumuluzee-config)
+There are also a few samples, [basic configuration sample](https://github.com/kumuluz/kumuluzee-samples/tree/master/kumuluzee-config)
 and samples for [etcd](https://github.com/kumuluz/kumuluzee-samples/tree/master/kumuluzee-config-etcd) and
 [Consul](https://github.com/kumuluz/kumuluzee-samples/tree/master/kumuluzee-config-consul) extensions.

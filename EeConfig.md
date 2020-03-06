@@ -58,21 +58,25 @@ kumuluzee:
       password: postgres
       pool:
         auto-commit: true
+        flush-on-close: false 
         connection-timeout: 30000
         idle-timeout: 600000
         max-lifetime: 1800000
-        min-idle: null
+        min-idle: null [deprecated]
+        initial-size: 0
+        min-size: 0
         max-size: 10
-        name: sample-ds
-        initialization-fail-timeout: 1
-        isolate-internal-queries: false
-        allow-pool-suspension: false
-        read-only: true
-        register-mbeans: false
+        name: sample-ds [deprecated]
+        initialization-fail-timeout: 1 [deprecated]
+        isolate-internal-queries: false [deprecated]
+        allow-pool-suspension: false [deprecated]
+        read-only: true [deprecated]
+        register-mbeans: false [deprecated]
         connection-init-sql: null
         transaction-isolation: null
         validation-timeout: 5000
         leak-detection-threshold: 0
+        idle-validation-timeout: 0
       props:
         database-metadata-cache-fields: 65538
   xa-datasources:
@@ -80,6 +84,27 @@ kumuluzee:
       xa-datasource-class: org.postgresql.xa.PGXADataSource
       username: postgres
       password: postgres
+      pool:
+        auto-commit: true
+        flush-on-close: false 
+        connection-timeout: 30000
+        idle-timeout: 600000
+        max-lifetime: 1800000
+        min-idle: null [deprecated]
+        initial-size: 0
+        min-size: 0
+        max-size: 10
+        name: sample-ds [deprecated]
+        initialization-fail-timeout: 1 [deprecated]
+        isolate-internal-queries: false [deprecated]
+        allow-pool-suspension: false [deprecated]
+        read-only: true [deprecated]
+        register-mbeans: false [deprecated]
+        connection-init-sql: null
+        transaction-isolation: null
+        validation-timeout: 5000
+        leak-detection-threshold: 0
+        idle-validation-timeout: 0
       props:
         server-name: localhost
         port-number: 5432

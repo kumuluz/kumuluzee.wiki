@@ -50,6 +50,8 @@ keys are organised into a tree structure. Example configuration structure:
     - base-url
     - http
       - port
+  - datasources
+    - jndi-name
 ``` 
 
 Configuration parameter key names reflect the tree structure of the configuration. In key names, individual layers of 
@@ -112,6 +114,8 @@ kumuluzee:
     base-url: http://localhost:8081
     http:
       port: 8081
+  datasources:
+    - jndi-name: jdbc/SampleDS
 ``` 
 
 #### Java properties
@@ -125,6 +129,7 @@ kumuluzee.env.name=dev
 kumuluzee.version=1.0.0
 kumuluzee.server.base-url=http://localhost:8081
 kumuluzee.server.http.port=8081
+kumuluzee.datasources[0].jndi-name=jdbc/SampleDS
 ```
 
 Configuration properties defined in Java properties file have the lowest priority.

@@ -77,6 +77,7 @@ kumuluzee:
         validation-timeout: 5000
         leak-detection-threshold: 0
         idle-validation-timeout: 0
+        connection-valid-sql: null
       props:
         database-metadata-cache-fields: 65538
   xa-datasources:
@@ -105,6 +106,7 @@ kumuluzee:
         validation-timeout: 5000
         leak-detection-threshold: 0
         idle-validation-timeout: 0
+        connection-valid-sql: null
       props:
         server-name: localhost
         port-number: 5432

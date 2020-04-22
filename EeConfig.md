@@ -49,6 +49,15 @@ kumuluzee:
         TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA384,
         TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384,
         TLS_DHE_RSA_WITH_AES_128_CBC_SHA256
+    gzip:
+      enabled: false
+      min-gzip-size: [integer]
+      included-methods: [list]
+      included-mime-types: [list]
+      excluded-mime-types: [list]
+      excluded-agent-patterns: [list]
+      excluded-paths: [list]
+      included-paths: [list]
   datasources:
     - jndi-name: jdbc/SampleDS
       driver-class: org.postgresql.Driver

@@ -120,4 +120,9 @@ kumuluzee:
         server-name: localhost
         port-number: 5432
         database-name: postgres
+  persistence-units:
+    - name: "kumuluzee-samples-jpa"
+      continue-on-error: false
+    - name: "kumuluzee-samples-jpa-failed"
+      continue-on-error: true
 ```
